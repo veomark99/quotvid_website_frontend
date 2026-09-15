@@ -34,6 +34,7 @@ export default function BlogPage() {
     publishedAt: post.publishedAt,
     tags: post.tags,
     lang: post.lang,
+    category: post.category,
   }));
 
   return (
@@ -46,7 +47,7 @@ export default function BlogPage() {
               Creator <span className="text-gradient-gold">Resources & Tips</span>
             </h1>
             <p className="text-sm sm:text-lg text-muted-foreground">
-              Guides to grow your social media with daily video content. Search or filter by language.
+              Original guides for YouTube Shorts and Pinterest quote videos. English guides shown first — filter by topic or language.
             </p>
           </div>
         </section>

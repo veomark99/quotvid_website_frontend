@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import BlogLanguageSwitcher from "@/components/BlogLanguageSwitcher";
 import { getAllPostsIncludingUnpublished, getPostBySlug } from "@/lib/blog";
+import { getBlogAuthor } from "@/lib/blog-authors";
 import { getBlogHreflangAlternates } from "@/lib/blog-i18n";
 import { buildMetadata } from "@/lib/metadata";
 import { SITE_URL } from "@/lib/site";
@@ -43,7 +45,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       ...base.openGraph,
       type: "article",
       publishedTime: post.publishedAt,
-      modifiedTime: post.publishedAt,
+      modifiedTime: post.lastUpdated ?? post.publishedAt,
       url: canonical,
       locale: post.lang === "en" ? "en_US" : undefined,
     },
@@ -61,6 +63,10 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
   const showAds = post.published;
   const inArticleSlot = showAds ? getBlogInArticleSlot() : null;
   const bottomSlot = showAds ? getBlogBottomSlot() : null;
+  const author = getBlogAuthor(post.authorSlug);
+  const updatedLabel = post.lastUpdated
+    ? new Date(post.lastUpdated).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
+    : null;
 
   return (
     <>
@@ -85,7 +91,9 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             </div>
             <h1 className="mb-4 text-2xl sm:text-3xl font-extrabold tracking-tight md:text-4xl">{post.title}</h1>
             <p className="text-sm text-muted-foreground">
-              By {post.author} · {new Date(post.publishedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+              By {author.name} · Published{" "}
+              {new Date(post.publishedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+              {updatedLabel ? ` · Updated ${updatedLabel}` : ""}
             </p>
           </div>
         </section>
@@ -95,9 +103,25 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             {inArticleSlot && <BlogAd slot={inArticleSlot} />}
 
             {!post.published && (
-              <p className="mb-8 rounded-[10px] border border-[#374151] bg-[#111827] px-4 py-3 text-xs text-light-muted">
-                This article is archived and no longer part of the live QuotVid blog.
-              </p>
+              <div className="mb-8 rounded-[10px] border border-[#374151] bg-[#111827] px-4 py-3 text-xs text-light-muted">
+                <p>This article is archived and no longer part of the live QuotVid blog.</p>
+                {params.slug === "how-to-brand-your-quote-videos-with-logo-watermark" && (
+                  <p className="mt-2">
+                    Read the updated guide:{" "}
+                    <Link href="/blog/how-to-brand-quote-videos-with-custom-colors-logo-and-watermark" className="text-[#e2a128] hover:underline">
+                      Brand quote videos with colors, logo & watermark
+                    </Link>
+                  </p>
+                )}
+              </div>
+            )}
+
+            {post.published && (
+              <div className="mb-8 rounded-[12px] border border-[#1F2937] bg-[rgba(255,255,255,0.02)] px-4 py-4">
+                <p className="text-sm font-semibold text-light-heading">{author.name}</p>
+                <p className="text-xs text-[#e2a128]">{author.role}</p>
+                <p className="mt-2 text-xs leading-relaxed text-light-body">{author.bio}</p>
+              </div>
             )}
 
             <article lang={post.lang} className="prose prose-sm sm:prose-base max-w-none text-light-body prose-headings:text-light-heading prose-strong:text-light-heading prose-a:text-[#e2a128] prose-a:no-underline hover:prose-a:underline prose-img:rounded-[12px] prose-img:border prose-img:border-[#1F2937] prose-h2:mt-10 prose-h2:mb-4 prose-h2:text-2xl prose-h2:font-bold prose-h2:scroll-mt-28 prose-h3:mt-6 prose-h3:mb-3 prose-h3:text-xl prose-h3:font-semibold prose-h4:text-base prose-h4:font-semibold" dir={["ar", "ur", "fa"].includes(post.lang) ? "rtl" : undefined}>

@@ -18,6 +18,9 @@ export interface BlogPost {
   /** True when this lang edition was rewritten as original localized content (not a direct translation). */
   localizedEdition?: boolean;
   contentVersion?: number;
+  authorSlug?: string;
+  lastUpdated?: string;
+  category?: string;
   content: string;
 }
 
@@ -34,6 +37,9 @@ function mapPost(slug: string, data: Record<string, unknown>, content: string): 
     published: data.published !== false,
     localizedEdition: data.localizedEdition as boolean | undefined,
     contentVersion: data.contentVersion as number | undefined,
+    authorSlug: data.authorSlug as string | undefined,
+    lastUpdated: data.lastUpdated as string | undefined,
+    category: data.category as string | undefined,
     content,
   };
 }

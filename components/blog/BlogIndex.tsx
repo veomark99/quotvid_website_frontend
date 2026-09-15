@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import BlogLanguageFilter from "@/components/blog/BlogLanguageFilter";
 import { getBlogLanguagesInUse, langLabel } from "@/lib/blog-lang";
+import { BLOG_TOPICS, inferBlogTopic } from "@/lib/blog-topics";
 
 export type BlogPostPreview = {
   slug: string;
@@ -12,6 +13,7 @@ export type BlogPostPreview = {
   publishedAt: string;
   tags: string[];
   lang: string;
+  category?: string;
 };
 
 type BlogIndexProps = {
@@ -31,16 +33,23 @@ function matchesQuery(post: BlogPostPreview, query: string): boolean {
 
 export default function BlogIndex({ posts }: BlogIndexProps) {
   const [query, setQuery] = useState("");
-  const [lang, setLang] = useState("all");
+  const [lang, setLang] = useState("en");
+  const [topic, setTopic] = useState("all");
 
   const languages = useMemo(() => getBlogLanguagesInUse(posts), [posts]);
 
   const filtered = useMemo(() => {
     return posts.filter((post) => {
       if (lang !== "all" && post.lang !== lang) return false;
+      if (topic !== "all") {
+        const postTopic = inferBlogTopic(post.slug, post.tags, post.category);
+        if (postTopic !== topic) return false;
+      }
       return matchesQuery(post, query);
     });
-  }, [posts, lang, query]);
+  }, [posts, lang, topic, query]);
+
+  const englishCount = useMemo(() => posts.filter((p) => p.lang === "en").length, [posts]);
 
   if (posts.length === 0) {
     return <p className="text-center text-light-body">No posts yet. Check back soon.</p>;
@@ -48,6 +57,32 @@ export default function BlogIndex({ posts }: BlogIndexProps) {
 
   return (
     <div>
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-xs text-light-muted">
+          {englishCount} English guides · {posts.length} total published ·{" "}
+          <Link href="/blog/about" className="font-semibold text-[#e2a128] hover:underline">
+            Editorial standards
+          </Link>
+        </p>
+      </div>
+
+      <div className="mb-4 flex flex-wrap gap-2">
+        {BLOG_TOPICS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => setTopic(t.id)}
+            className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+              topic === t.id
+                ? "bg-[rgba(226,161,40,0.20)] text-[#e2a128]"
+                : "border border-[#1F2937] text-light-muted hover:text-light-heading"
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex-1">
           <label htmlFor="blog-search" className="mb-2 block text-xs font-semibold uppercase tracking-widest text-light-muted">
@@ -75,12 +110,7 @@ export default function BlogIndex({ posts }: BlogIndexProps) {
           </div>
         </div>
 
-        <BlogLanguageFilter
-          languages={languages}
-          value={lang}
-          onChange={setLang}
-          totalPosts={posts.length}
-        />
+        <BlogLanguageFilter languages={languages} value={lang} onChange={setLang} totalPosts={posts.length} />
       </div>
 
       <p className="mb-6 text-xs text-light-muted">
@@ -88,22 +118,24 @@ export default function BlogIndex({ posts }: BlogIndexProps) {
           ? `${posts.length} articles`
           : `${filtered.length} of ${posts.length} articles`}
         {lang !== "all" ? ` · ${langLabel(lang)}` : ""}
+        {topic !== "all" ? ` · ${BLOG_TOPICS.find((t) => t.id === topic)?.label}` : ""}
         {query.trim() ? ` · “${query.trim()}”` : ""}
       </p>
 
       {filtered.length === 0 ? (
         <div className="rounded-[14px] border border-[#1F2937] bg-[rgba(255,255,255,0.02)] px-6 py-12 text-center">
           <p className="text-sm font-semibold text-light-heading">No articles match your filters</p>
-          <p className="mt-2 text-xs text-light-body">Try another language or clear your search.</p>
+          <p className="mt-2 text-xs text-light-body">Try English + All topics, or clear your search.</p>
           <button
             type="button"
             onClick={() => {
               setQuery("");
-              setLang("all");
+              setLang("en");
+              setTopic("all");
             }}
             className="mt-4 text-xs font-semibold text-[#e2a128] hover:underline"
           >
-            Clear filters
+            Reset to English guides
           </button>
         </div>
       ) : (
