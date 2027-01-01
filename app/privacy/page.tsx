@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — How QuotVid Protects Your Data & Social Media Connections | QuotVid",
+  title: { absolute: "Privacy Policy | QuotVid" },
   description:
     "QuotVid's privacy policy covers how we handle your data, OAuth tokens for YouTube and Pinterest integrations, AES-256 encryption, video retention, and your GDPR rights.",
   alternates: { canonical: `${SITE_URL}/privacy` },

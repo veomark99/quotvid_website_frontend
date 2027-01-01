@@ -87,9 +87,9 @@ export default function OgImage() {
             fontSize: 17,
           }}
         >
-          <span>20 Languages</span>
+          <span>22 Languages</span>
           <span>·</span>
-          <span>9 Niches</span>
+          <span>20 Topics</span>
           <span>·</span>
           <span>Zero Editing</span>
           <span>·</span>

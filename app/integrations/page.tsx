@@ -12,12 +12,12 @@ const HERO_PLATFORMS: { id: string; label: string }[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Social Media Integrations — Auto-Post to YouTube & Pinterest | QuotVid",
+  title: { absolute: "Auto-Post Videos to YouTube Shorts & Pinterest | QuotVid" },
   description:
     "Connect QuotVid to YouTube and Pinterest. Auto-post your AI quote videos to both platforms automatically. Secure OAuth 2.0 connection. AES-256 encrypted tokens. No password stored.",
   alternates: { canonical: `${SITE_URL}/integrations` },
   openGraph: {
-    title: "Social Media Integrations — Auto-Post to YouTube & Pinterest | QuotVid",
+    title: "Auto-Post Videos to YouTube Shorts & Pinterest | QuotVid",
     description:
       "Connect QuotVid to YouTube and Pinterest. Secure OAuth 2.0. AES-256 encrypted tokens. Auto-post on your schedule.",
     url: `${SITE_URL}/integrations`,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@quotvid",
-    title: "Social Media Integrations — Auto-Post to YouTube & Pinterest | QuotVid",
+    title: "Auto-Post Videos to YouTube Shorts & Pinterest | QuotVid",
     description:
       "Connect QuotVid to YouTube and Pinterest. Secure OAuth 2.0. AES-256 encrypted tokens.",
   },

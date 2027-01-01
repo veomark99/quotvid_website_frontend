@@ -71,7 +71,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 sm:mt-12 border-t border-[rgba(226,161,40,0.20)] pt-6 sm:pt-8 text-center text-xs sm:text-sm text-muted-foreground">
-          © 2026 QuotVid. All rights reserved. · Made for creators worldwide
+          © 2027 QuotVid. All rights reserved. · Made for creators worldwide
         </div>
       </div>
     </footer>

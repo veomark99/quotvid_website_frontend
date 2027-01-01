@@ -2,44 +2,7 @@
 
 import { useState } from "react";
 
-const faqs = [
-  {
-    q: "Which platforms can QuotVid post to?",
-    a: "QuotVid auto-posts to YouTube Shorts and Pinterest Video Pins. Connect each platform once via secure OAuth login. Auto-posting is available on all paid plans.",
-  },
-  {
-    q: "Is it safe to connect my social media accounts?",
-    a: "Yes. QuotVid uses each platform's official OAuth 2.0 login — the same system used by Buffer, Hootsuite, and every major scheduling tool. We never see or store your password. Your tokens are encrypted with AES-256. Disconnect any platform instantly from your dashboard.",
-  },
-  {
-    q: "Can I post to different platforms at different times?",
-    a: "Yes. Set a separate posting time per platform in your local timezone. YouTube at 9am, Pinterest at 10am — QuotVid converts everything to UTC and handles the rest automatically.",
-  },
-  {
-    q: "What type of videos does QuotVid create?",
-    a: "QuotVid creates vertical 1080×1920 quote videos — the standard format for Pinterest and YouTube Shorts. Each video includes an AI-written quote, professional typography, background music, and your chosen visual template.",
-  },
-  {
-    q: "Do I need video editing skills?",
-    a: "None. QuotVid generates and renders everything. Set your persona once — niche, language, style, platforms — and fresh videos are generated and posted automatically every day. No design tools, no timelines, no rendering software.",
-  },
-  {
-    q: "What is the Custom Studio?",
-    a: "Custom Studio lets you write your own quote, upload your own background image or video, add custom audio, drag your text anywhere on the canvas, and preview everything on a live phone mockup before generating. Studio videos are stored forever — never auto-deleted.",
-  },
-  {
-    q: "What happens to my videos after 7 days?",
-    a: "AI-generated videos auto-delete after 7 days to keep your storage clean. Download them anytime before then. Custom Studio videos are kept forever until you manually delete them.",
-  },
-  {
-    q: "What is the free trial?",
-    a: "5-day free trial on YouTube or Pinterest. One video auto-generated and posted per day on your chosen platform. No credit card required. You see exactly what QuotVid produces for your niche before deciding anything.",
-  },
-  {
-    q: "Can I cancel anytime?",
-    a: "Yes. Cancel from your billing settings in one click. You keep access until your current period ends.",
-  },
-];
+import { homeFaqs as faqs } from "@/lib/site-faqs";
 
 export default function FAQ() {
   const [open, setOpen] = useState<number | null>(null);
@@ -61,9 +24,8 @@ export default function FAQ() {
                 <span>{f.q}</span>
                 <span className={`ml-4 shrink-0 transition-colors duration-150 ${open === i ? 'text-[#e2a128]' : 'text-[#6B7280]'}`}>{open === i ? "−" : "+"}</span>
               </button>
-              {open === i && (
-                <div className="pb-5 text-sm leading-relaxed text-[#9CA3AF]">{f.a}</div>
-              )}
+              {/* Always in the HTML so search engines and AI assistants can read the answer. */}
+              <div hidden={open !== i} className="pb-5 text-sm leading-relaxed text-[#9CA3AF]">{f.a}</div>
             </div>
           ))}
         </div>

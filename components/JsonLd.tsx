@@ -1,4 +1,5 @@
 import { APP_URL, SITE_URL, absoluteUrl } from "@/lib/site";
+import { homeFaqs, pricingFaqs } from "@/lib/site-faqs";
 import { solutionAbsoluteUrl, type SeoLandingPage } from "@/lib/seo-landing-pages";
 
 // Homepage — WebSite + Organization + SoftwareApplication
@@ -52,7 +53,7 @@ export function WebsiteJsonLd() {
               applicationCategory: "MultimediaApplication",
               operatingSystem: "Web",
               description:
-                "AI-powered quote video generator with auto-posting to YouTube and Pinterest. Two persona modes, Custom Studio with live phone preview, YouTube background picker, background library, accent colors, font size control, 25 languages with RTL support, 20 categories, 10+ video styles, and cloud video storage.",
+                "AI-powered quote video generator with auto-posting to YouTube and Pinterest. Two persona modes, Custom Studio with live phone preview, YouTube background picker, background library, accent colors, font size control, 22 languages with RTL support, 20 categories, 10+ video styles, and cloud video storage.",
               url: SITE_URL,
               screenshot: absoluteUrl("/hero-phones.png"),
               featureList: [
@@ -61,7 +62,7 @@ export function WebsiteJsonLd() {
                 "Pinterest Video Pin auto-posting",
                 "Custom Studio with live preview",
                 "20 content categories",
-                "25 languages including RTL",
+                "22 languages including RTL",
                 "AI Persona Mode: automated daily video generation",
                 "YouTube Background Picker: paste URL, pick a 30-second clip",
                 "Personal Background Library: reuse clips without re-uploading",
@@ -76,13 +77,12 @@ export function WebsiteJsonLd() {
               offers: {
                 "@type": "AggregateOffer",
                 priceCurrency: "USD",
-                lowPrice: "10",
+                lowPrice: "0",
                 highPrice: "10",
-                offerCount: 1,
+                offerCount: 2,
                 offers: [
-                  { "@type": "Offer", name: "YouTube 5-Day Trial", price: "0", priceCurrency: "USD", description: "5-day free automation trial for YouTube Shorts. No credit card required." },
-                  { "@type": "Offer", name: "Pinterest 5-Day Trial", price: "0", priceCurrency: "USD", description: "5-day free automation trial for Pinterest Video Pins. No credit card required." },
-                  { "@type": "Offer", name: "Lifetime Deal", price: "10", priceCurrency: "USD", description: "One-time $10 payment after trial. Unlimited videos, all platforms, forever." },
+                  { "@type": "Offer", name: "Free for 5 days", price: "0", priceCurrency: "USD", description: "One automatic video a day, posted to YouTube or Pinterest. No credit card required." },
+                  { "@type": "Offer", name: "Lifetime", price: "10", priceCurrency: "USD", description: "One $10 payment, no subscription. Unlimited videos, YouTube and Pinterest, Custom Studio, your own branding." },
                 ],
               },
             },
@@ -95,44 +95,7 @@ export function WebsiteJsonLd() {
 
 // Homepage FAQ section
 export function HomeFaqJsonLd() {
-  const faqs = [
-    {
-      q: "Which platforms can QuotVid post to?",
-      a: "QuotVid auto-posts to YouTube Shorts and Pinterest Video Pins. Connect each platform once via secure OAuth login. Auto-posting is available on all paid plans.",
-    },
-    {
-      q: "Is it safe to connect my social media accounts?",
-      a: "Yes. QuotVid uses each platform's official OAuth 2.0 login — the same system used by Buffer, Hootsuite, and every major scheduling tool. We never see or store your password. Your tokens are encrypted with AES-256. Disconnect any platform instantly from your dashboard.",
-    },
-    {
-      q: "Can I post to different platforms at different times?",
-      a: "Yes. Set a separate posting time per platform in your local timezone. YouTube at 9am, Pinterest at 10am — QuotVid converts everything to UTC and handles the rest automatically.",
-    },
-    {
-      q: "What type of videos does QuotVid create?",
-      a: "QuotVid creates vertical 1080×1920 quote videos — the standard format for Pinterest and YouTube Shorts. Each video includes an AI-written quote, professional typography, background music, and your chosen visual template.",
-    },
-    {
-      q: "Do I need video editing skills?",
-      a: "None. QuotVid generates and renders everything. Set your persona once — niche, language, style, platforms — and fresh videos are generated and posted automatically every day. No design tools, no timelines, no rendering software.",
-    },
-    {
-      q: "What is the Custom Studio?",
-      a: "Custom Studio lets you write your own quote, upload your own background image or video, add custom audio, drag your text anywhere on the canvas, and preview everything on a live phone mockup before generating. Studio videos are stored forever — never auto-deleted.",
-    },
-    {
-      q: "What happens to my videos after 7 days?",
-      a: "AI-generated videos auto-delete after 7 days to keep your storage clean. Download them anytime before then. Custom Studio videos are kept forever until you manually delete them.",
-    },
-    {
-      q: "What is the free trial?",
-      a: "5-day free trial on YouTube or Pinterest. One video auto-generated and posted per day on your chosen platform. No credit card required.",
-    },
-    {
-      q: "Can I cancel anytime?",
-      a: "Yes. Cancel from your billing settings in one click. You keep access until your current period ends.",
-    },
-  ];
+  const faqs = homeFaqs;
 
   return (
     <script
@@ -163,37 +126,28 @@ export function PricingJsonLd() {
           "@type": "Product",
           name: "QuotVid",
           description:
-            "AI quote video studio for YouTube Shorts and Pinterest. Two persona modes, live phone preview, YouTube background picker, 25 languages, 20 categories, 10+ video styles, accent colors, background library, and cloud storage.",
+            "AI quote video studio for YouTube Shorts and Pinterest. Two persona modes, live phone preview, YouTube background picker, 22 languages, 20 categories, 10+ video styles, accent colors, background library, and cloud storage.",
           url: SITE_URL,
           image: absoluteUrl("/hero-phones.png"),
           brand: { "@type": "Brand", name: "QuotVid" },
           offers: [
             {
               "@type": "Offer",
-              name: "YouTube 5-Day Trial",
+              name: "Free for 5 days",
               price: "0",
               priceCurrency: "USD",
               availability: "https://schema.org/InStock",
               url: `${SITE_URL}/pricing`,
-              description: "5-day free automation trial for YouTube Shorts. Connect YouTube to start the clock. No credit card.",
+              description: "One automatic video a day, posted to YouTube or Pinterest. No credit card required.",
             },
             {
               "@type": "Offer",
-              name: "Pinterest 5-Day Trial",
-              price: "0",
-              priceCurrency: "USD",
-              availability: "https://schema.org/InStock",
-              url: `${SITE_URL}/pricing`,
-              description: "5-day free automation trial for Pinterest Video Pins. Connect Pinterest to start the clock. No credit card.",
-            },
-            {
-              "@type": "Offer",
-              name: "QuotVid Lifetime Deal",
+              name: "Lifetime",
               price: "10",
               priceCurrency: "USD",
               availability: "https://schema.org/InStock",
               url: `${APP_URL}/pricing`,
-              description: "One-time $10 payment after trial. Unlimited videos, all platforms, all future features.",
+              description: "One $10 payment, no subscription. Unlimited videos, YouTube and Pinterest, Custom Studio, your own branding.",
             },
           ],
         }),
@@ -204,16 +158,7 @@ export function PricingJsonLd() {
 
 // Pricing page FAQ
 export function PricingFaqJsonLd() {
-  const faqs = [
-    { q: "Do I need video editing skills?", a: "No. QuotVid handles everything automatically. Set your persona once and videos are generated and ready to download." },
-    { q: "What platforms are the videos made for?", a: "YouTube Shorts and Pinterest Video Pins. All videos are 1080×1920 vertical format." },
-    { q: "Can I use my own logo and branding?", a: "Yes. Upload your logo, choose its corner position, adjust size and opacity, and add your channel name badge. All paid plans include full branding control." },
-    { q: "What is the YouTube background feature?", a: "Paste any YouTube URL into the Custom Studio. Watch it, pick your favourite 30-second clip, and QuotVid extracts and uses it as your video background automatically." },
-    { q: "Is the trial really free?", a: "Yes. Pick YouTube or Pinterest and connect your account. You get 5 days of automated daily videos. No credit card required." },
-    { q: "What happens after 5 days?", a: "Your trial ends. Upgrade to the $10 lifetime plan to keep automation running and unlock both platforms." },
-    { q: "What payment methods do you accept?", a: "All major credit cards (Visa, Mastercard, Amex) and PayPal via Lemon Squeezy." },
-    { q: "Is there a refund policy?", a: "All sales are final. The $10 lifetime plan is non-refundable. Use the free 5-day trial to evaluate QuotVid before purchasing." },
-  ];
+  const faqs = pricingFaqs;
 
   return (
     <script

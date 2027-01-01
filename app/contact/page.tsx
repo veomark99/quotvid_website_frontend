@@ -5,7 +5,7 @@ import ContactForm from "./ContactForm";
 import { OG_IMAGE_PATH, SITE_URL, absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact Us — QuotVid Support & Inquiries",
+  title: { absolute: "Contact Us — QuotVid Support & Inquiries" },
   description:
     "Get in touch with the QuotVid team. We reply to all support, billing, and partnership inquiries within 24–48 hours.",
   alternates: { canonical: `${SITE_URL}/contact` },

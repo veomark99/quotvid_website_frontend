@@ -19,10 +19,12 @@ export function buildMetadata({
   ogImage?: string;
 }): Metadata {
   const url = `${SITE_URL}${path}`;
-  const fullTitle = title.includes("QuotVid") ? title : `${title} | QuotVid`;
+  // Google cuts titles at about 60 characters, so add the brand only where it fits.
+  const bare = title.replace(/\s*\|\s*QuotVid\s*$/, "");
+  const fullTitle = bare.includes("QuotVid") || bare.length > 50 ? bare : `${bare} | QuotVid`;
 
   return {
-    title: fullTitle,
+    title: { absolute: fullTitle },
     description,
     keywords: ["quote videos", "AI video generator", "content creator tools", "short form video", ...keywords],
     metadataBase: new URL(SITE_URL),

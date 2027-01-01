@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s | QuotVid",
   },
   description:
-    "Turn quotes into viral short-form videos daily. AI-powered quote video generator for YouTube Shorts and Pinterest. 25 languages. No editing required.",
+    "A new quote video every day, made and posted for you. AI-powered quote video generator for YouTube Shorts and Pinterest. 22 languages. No editing required.",
   keywords: [
     "quote video generator",
     "AI video maker",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     title: "QuotVid — AI Quote Video Generator",
     description:
-      "Turn quotes into viral short-form videos daily. AI-powered. 20 languages. Start free.",
+      "A new quote video every day, made and posted for you. AI-powered. 22 languages. Start free.",
     images: [
       {
         url: absoluteUrl(OG_IMAGE_PATH),
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     site: "@quotvid",
     creator: "@quotvid",
     title: "QuotVid — AI Quote Video Generator",
-    description: "Turn quotes into viral short-form videos daily. 20 languages. Start free.",
+    description: "A new quote video every day, made and posted for you. 22 languages. Start free.",
     images: [absoluteUrl(OG_IMAGE_PATH)],
   },
   ...(googleSiteVerification

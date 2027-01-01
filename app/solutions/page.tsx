@@ -8,7 +8,7 @@ import { SEO_LANDING_PAGES, solutionPath } from "@/lib/seo-landing-pages";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Solutions — Quote to Video, Text to Video & Motivation | QuotVid",
+  title: "Quote Video Solutions for Writers & Creators | QuotVid",
   description:
     "Browse QuotVid solution guides: quote to video, text to video quotes, and motivational quote video maker. AI-powered 1080×1920 shorts for YouTube Shorts and Pinterest.",
   keywords: [

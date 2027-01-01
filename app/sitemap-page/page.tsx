@@ -7,7 +7,7 @@ import { SEO_LANDING_PAGES, solutionPath } from "@/lib/seo-landing-pages";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Sitemap — QuotVid",
+  title: { absolute: "Sitemap | QuotVid" },
   description: "Browse all pages on QuotVid — the AI quote video generator for YouTube Shorts and Pinterest.",
   alternates: { canonical: `${SITE_URL}/sitemap-page` },
 };

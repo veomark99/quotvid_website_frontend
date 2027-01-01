@@ -14,6 +14,53 @@ export type SeoLandingPage = {
 /** Programmatic SEO — one authoritative page per high-intent keyword cluster. */
 export const SEO_LANDING_PAGES: SeoLandingPage[] = [
   {
+    slug: "quote-videos-for-writers-and-authors",
+    title: "Quote Videos for Authors, Bloggers & Ministries | QuotVid",
+    description:
+      "Turn lines from your book, blog or devotional into short vertical videos with your name and logo, for YouTube Shorts and Pinterest. Free for 5 days, then $10 once.",
+    keywords: [
+      "quote videos for authors",
+      "book quote video maker",
+      "devotional video maker",
+      "turn blog posts into videos",
+      "Christian quote video maker",
+    ],
+    h1: "Turn Lines You Have Already Written Into Short Videos",
+    intro:
+      "You may have years of good lines in books, blog posts, sermons or devotionals. QuotVid turns a line into a vertical video with your name and logo, so people can find your writing on YouTube Shorts and Pinterest.",
+    sections: [
+      {
+        heading: "Use your own words",
+        body:
+          "With Custom Studio, on the Lifetime plan, you paste your own line, choose a background and music, add your logo, and check it on a phone preview. The words stay exactly as you wrote them.",
+      },
+      {
+        heading: "Or let it write in your topic",
+        body:
+          "On days without a new line, QuotVid can write a short quote in a topic you choose, such as spirituality, relationships or life lessons, in any of 22 languages. You can read every quote in your dashboard, and delete any video you do not like.",
+      },
+      {
+        heading: "What it does not do",
+        body:
+          "QuotVid posts to YouTube Shorts and Pinterest only. For Instagram, Facebook or TikTok you download the video and upload it yourself. It does not promise views or followers: it takes care of making and posting the video.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Can I add my name and logo?",
+        a: "Yes, on the Lifetime plan, which is a single $10 payment. Videos in the free 5 days carry QuotVid branding.",
+      },
+      {
+        q: "Will AI change my words?",
+        a: "No. In Custom Studio the video shows the line that you typed.",
+      },
+      {
+        q: "Do I need to be on camera?",
+        a: "No. The videos show your words with a background and music.",
+      },
+    ],
+  },
+  {
     slug: "quote-to-video",
     title: "Quote to Video — Turn Any Quote Into YouTube Shorts & Pinterest Videos | QuotVid",
     description:
@@ -48,7 +95,7 @@ export const SEO_LANDING_PAGES: SeoLandingPage[] = [
     faqs: [
       {
         q: "Is QuotVid only for English quotes?",
-        a: "No. QuotVid supports 25 languages with RTL options for scripts like Arabic and Urdu, so quote-to-video works for global audiences—not just Latin characters.",
+        a: "No. QuotVid supports 22 languages with RTL options for scripts like Arabic and Urdu, so quote-to-video works for global audiences—not just Latin characters.",
       },
       {
         q: "Do I need editing experience for quote to video?",
@@ -64,7 +111,7 @@ export const SEO_LANDING_PAGES: SeoLandingPage[] = [
     slug: "text-to-video-quotes",
     title: "Text to Video Quotes — AI Quote Videos for Social | QuotVid",
     description:
-      "Create text to video quotes in 1080×1920: AI turns your brief into a full short-form clip with typography, music, and templates. Free plan available—try QuotVid today.",
+      "Create text to video quotes in 1080×1920: AI turns your brief into a full short-form clip with typography, music, and templates. Free for 5 days—try QuotVid today.",
     keywords: [
       "text to video quotes",
       "text to video quote maker",
@@ -95,7 +142,7 @@ export const SEO_LANDING_PAGES: SeoLandingPage[] = [
     faqs: [
       {
         q: "Can I control the exact quote text?",
-        a: "Yes. Custom Studio lets you edit copy before generating so text-to-video quotes match your voice while keeping layout and motion consistent.",
+        a: "Yes, on the Lifetime plan. Custom Studio lets you write the exact words before the video is made.",
       },
       {
         q: "Does QuotVid add music automatically?",
@@ -103,7 +150,7 @@ export const SEO_LANDING_PAGES: SeoLandingPage[] = [
       },
       {
         q: "Is there a free tier for text-to-video quotes?",
-        a: "Yes. The free plan includes a limited number of full renders so you can evaluate quality before upgrading.",
+        a: "Yes. You can use QuotVid free for 5 days, with one automatic video a day, before you pay.",
       },
     ],
   },
@@ -152,7 +199,7 @@ export const SEO_LANDING_PAGES: SeoLandingPage[] = [
       },
       {
         q: "Where do I start?",
-        a: `Choose a plan at ${SITE_URL}/pricing — YouTube trial, Pinterest trial, or $10 lifetime — then create your account and generate your first clips in minutes.`,
+        a: `Choose a plan at ${SITE_URL}/pricing — free for 5 days, then $10 once — then create your account and generate your first clips in minutes.`,
       },
     ],
   },

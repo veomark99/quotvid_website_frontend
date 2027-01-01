@@ -8,7 +8,7 @@ import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { OG_IMAGE_PATH, SITE_URL, absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Features — AI Video Generation, 2-Platform Auto-Posting & Scheduling | QuotVid",
+  title: { absolute: "QuotVid Features — Quote Videos, Auto-Posting & Studio" },
   description:
     "QuotVid features: AI quote generation in 20 categories, 10+ video styles, auto-posting to YouTube and Pinterest, per-platform scheduling, Custom Studio, brand kit, and bulk generation.",
   keywords: [
@@ -23,18 +23,18 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${SITE_URL}/features` },
   openGraph: {
-    title: "Features — AI Video Generation, 2-Platform Auto-Posting & Scheduling | QuotVid",
+    title: "QuotVid Features — Quote Videos, Auto-Posting & Studio",
     description:
-      "Auto-posting to YouTube and Pinterest. Two persona modes, live phone preview, YouTube background picker, 25 languages, 10+ video styles, and more.",
+      "Auto-posting to YouTube and Pinterest. Two persona modes, live phone preview, YouTube background picker, 22 languages, 10+ video styles, and more.",
     url: `${SITE_URL}/features`,
     images: [{ url: absoluteUrl(OG_IMAGE_PATH), width: 1200, height: 630, alt: "QuotVid Features" }],
   },
   twitter: {
     card: "summary_large_image",
     site: "@quotvid",
-    title: "Features — AI Video Generation, 2-Platform Auto-Posting & Scheduling | QuotVid",
+    title: "QuotVid Features — Quote Videos, Auto-Posting & Studio",
     description:
-      "Auto-posting to YouTube and Pinterest. Two persona modes, live phone preview, YouTube background picker, 25 languages, 10+ video styles, and more.",
+      "Auto-posting to YouTube and Pinterest. Two persona modes, live phone preview, YouTube background picker, 22 languages, 10+ video styles, and more.",
     images: [absoluteUrl(OG_IMAGE_PATH)],
   },
 };
@@ -163,10 +163,10 @@ const featureSections = [
   {
     icon: "🌍",
     badge: "Free + Paid",
-    title: "25 Languages — Including Full RTL Support",
-    desc: "Generate quote videos in 25 languages: English, Urdu, Arabic, Hindi, Spanish, Persian, French, German, Russian, Chinese, Japanese, Korean, Turkish, Indonesian, Swahili, Bengali, Punjabi, Tamil, and more. Arabic, Urdu, and Persian render with full right-to-left text layout using Nastaliq and Naskh fonts — a capability most video tools do not support at all. All generated videos are ready to download with a custom file name for easy organization.",
+    title: "22 Languages — Including Full RTL Support",
+    desc: "Generate quote videos in 22 languages: English, Urdu, Arabic, Hindi, Spanish, Persian, French, German, Russian, Chinese, Japanese, Korean, Turkish, Indonesian, Swahili, Bengali, Punjabi, Tamil, and more. Arabic, Urdu, and Persian render with full right-to-left text layout using Nastaliq and Naskh fonts — a capability most video tools do not support at all. All generated videos are ready to download with a custom file name for easy organization.",
     points: [
-      "25 languages supported",
+      "22 languages supported",
       "Full RTL rendering for Arabic, Urdu, Persian",
       "Nastaliq and Naskh font support",
       "Download with custom file name",
@@ -199,7 +199,7 @@ export default function FeaturesPage() {
               <span className="text-gradient-gold">Create, Brand, and Automate</span>
             </h1>
             <p className="text-sm sm:text-lg text-muted-foreground leading-relaxed">
-              Two persona modes. Live phone preview. YouTube background picker. Background library. Accent colors. 25 languages. 20 categories. 10+ video styles. Custom audio. Cloud storage. Everything built into one quote video studio for YouTube Shorts and Pinterest.
+              Two persona modes. Live phone preview. YouTube background picker. Background library. Accent colors. 22 languages. 20 categories. 10+ video styles. Custom audio. Cloud storage. Everything built into one quote video studio for YouTube Shorts and Pinterest.
             </p>
           </div>
         </section>
@@ -259,22 +259,22 @@ export default function FeaturesPage() {
         {/* Comparison table */}
         <section className="bg-section-dark py-14 sm:py-20">
           <div className="container mx-auto max-w-5xl px-3 sm:px-4 md:px-8">
-            <h2 className="mb-10 text-center text-2xl sm:text-3xl font-bold">Trial vs Lifetime</h2>
+            <h2 className="mb-10 text-center text-2xl sm:text-3xl font-bold">Free vs Lifetime</h2>
             <div className="overflow-x-auto">
               <table className="w-full text-xs sm:text-sm">
                 <thead>
                   <tr className="border-b border-[rgba(226,161,40,0.20)]">
                     <th className="py-3 text-left text-muted-foreground font-medium">Feature</th>
-                    <th className="py-3 text-center font-semibold">5-Day Trial<br /><span className="text-[#e2a128] text-xs">YouTube or Pinterest</span></th>
+                    <th className="py-3 text-center font-semibold">Free for 5 days<br /><span className="text-[#e2a128] text-xs">YouTube or Pinterest</span></th>
                     <th className="py-3 text-center font-semibold text-[#e2a128]">Lifetime<br /><span className="text-xs">$10 one-time</span></th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[rgba(226,161,40,0.10)]">
                   {[
                     ["Videos", "1/day auto-generated", "Unlimited/day"],
-                    ["Trial length", "5 days", "Forever"],
-                    ["Platforms", "1 (your trial platform)", "All 5 unlocked"],
-                    ["Auto-posting", "Trial platform only", "All platforms"],
+                    ["Length", "5 days", "No end date"],
+                    ["Platforms", "YouTube or Pinterest", "YouTube and Pinterest"],
+                    ["Auto-posting", "One platform", "Both platforms"],
                     ["Custom Studio", "—", "✓"],
                     ["No watermark", "—", "✓"],
                     ["Credit card required", "No", "At upgrade"],
@@ -327,7 +327,7 @@ export default function FeaturesPage() {
                 },
                 {
                   title: "Creators Testing a New Niche",
-                  desc: "You want to launch a new quote page but are not sure which niche will resonate. Start a 5-day YouTube or Pinterest trial to test automation before upgrading to lifetime.",
+                  desc: "You want to launch a new quote page but are not sure which niche will resonate. Use the free 5 days to test one before you pay.",
                 },
               ].map((item) => (
                 <div key={item.title} className="rounded-[14px] border border-[#1F2937] bg-[rgba(255,255,255,0.02)] p-5 sm:p-6 transition-colors hover:border-[#374151]">
@@ -365,7 +365,7 @@ export default function FeaturesPage() {
                     ["1080×1920 video output", "✓", "✓", "✓", "✓"],
                     ["Daily automation", "✓", "—", "—", "—"],
                     ["Social auto-posting (YouTube & Pinterest)", "✓ (paid)", "—", "—", "—"],
-                    ["25 languages + RTL", "✓", "Partial", "Partial", "Manual"],
+                    ["22 languages + RTL", "✓", "Partial", "Partial", "Manual"],
                     ["Custom accent colors", "✓ (paid)", "✓", "Limited", "Manual"],
                     ["Background library", "✓ (paid)", "—", "—", "—"],
                     ["Music library included", "✓", "✓ (limited)", "✓", "Separate"],

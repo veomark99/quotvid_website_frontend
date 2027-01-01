@@ -1,8 +1,8 @@
 const stats = [
-  { icon: "📲", label: "YouTube & Pinterest — Auto-Posting" },
-  { icon: "🌍", label: "12 Languages + RTL" },
-  { icon: "⚡", label: "4-Minute Setup" },
-  { icon: "🎯", label: "20 Categories · 17 Video Styles" },
+  { icon: "📲", label: "Posts to YouTube & Pinterest" },
+  { icon: "🌍", label: "22 Languages" },
+  { icon: "⚡", label: "No Editing Needed" },
+  { icon: "🎯", label: "20 Topics to Choose From" },
 ];
 
 export default function StatsBar() {

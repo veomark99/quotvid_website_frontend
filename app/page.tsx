@@ -3,7 +3,6 @@ import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Hero from "@/components/home/Hero";
-import ProblemPain from "@/components/home/ProblemPain";
 import { WebsiteJsonLd, HomeFaqJsonLd } from "@/components/JsonLd";
 import { OG_IMAGE_PATH, SITE_URL, absoluteUrl } from "@/lib/site";
 
@@ -44,7 +43,7 @@ export const metadata: Metadata = {
       "AI Quote Video Generator — Auto-Post to YouTube & Pinterest | QuotVid",
   },
   description:
-    "QuotVid generates branded AI quote videos in 1080×1920 and auto-posts them to YouTube Shorts and Pinterest Video Pins. Set your schedule once. 20 categories. 25 languages. Free trial.",
+    "QuotVid generates branded AI quote videos in 1080×1920 and auto-posts them to YouTube Shorts and Pinterest Video Pins. Set your schedule once. 20 categories. 22 languages. Free trial.",
   keywords: [
     "AI quote video generator",
     "auto-post quote videos",
@@ -90,7 +89,6 @@ export default function HomePage() {
       <main>
         <Hero />
         <StatsBar />
-        <ProblemPain />
         <ProblemSolution />
         <AutoPosting />
         <HowItWorks />

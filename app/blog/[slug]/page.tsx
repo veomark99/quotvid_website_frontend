@@ -125,7 +125,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             )}
 
             <article lang={post.lang} className="prose prose-sm sm:prose-base max-w-none text-light-body prose-headings:text-light-heading prose-strong:text-light-heading prose-a:text-[#e2a128] prose-a:no-underline hover:prose-a:underline prose-img:rounded-[12px] prose-img:border prose-img:border-[#1F2937] prose-h2:mt-10 prose-h2:mb-4 prose-h2:text-2xl prose-h2:font-bold prose-h2:scroll-mt-28 prose-h3:mt-6 prose-h3:mb-3 prose-h3:text-xl prose-h3:font-semibold prose-h4:text-base prose-h4:font-semibold" dir={["ar", "ur", "fa"].includes(post.lang) ? "rtl" : undefined}>
-              <MDXRemote source={post.content} />
+              <MDXRemote source={post.content.replace(/^\s*# .+\r?\n/, "")} components={{ h1: (props) => <h2 {...props} /> }} />
             </article>
 
             {bottomSlot && <BlogAd slot={bottomSlot} />}
@@ -134,12 +134,12 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
 
             <div className="mt-12 rounded-[14px] border border-[rgba(226,161,40,0.30)] bg-[rgba(226,161,40,0.06)] p-6 sm:p-8 text-center">
               <p className="mb-2 text-sm font-bold text-light-heading">Ready to start creating daily videos?</p>
-              <p className="mb-4 text-xs text-light-body">Pick YouTube trial, Pinterest trial, or $10 lifetime — then create your account.</p>
+              <p className="mb-4 text-xs text-light-body">Free for 5 days without a credit card. Then $10 once.</p>
               <a
                 href="/pricing"
                 className="inline-block rounded-[10px] bg-gradient-gold px-6 py-3 text-sm font-bold text-white transition-all duration-200 hover:brightness-90 hover:scale-[1.02] shadow-[var(--shadow-brand)]"
               >
-                View plans →
+                Start free →
               </a>
             </div>
           </div>

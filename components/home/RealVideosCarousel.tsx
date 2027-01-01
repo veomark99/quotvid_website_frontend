@@ -51,9 +51,6 @@ function VideoSlide({ slide }: { slide: MarketingVideoSlide }) {
           <div className="qv-pin-label">{slide.dayLabel}</div>
         </div>
       </div>
-      <footer className="qv-pin-footer">
-        <p className="qv-pin-stat">{slide.statLabel}</p>
-      </footer>
     </article>
   );
 }

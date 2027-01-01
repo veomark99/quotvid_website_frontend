@@ -11,7 +11,7 @@ export async function GET() {
   const lines: string[] = [
     "# QuotVid — full site reference for AI assistants",
     "",
-    "> QuotVid: AI quote video generator. Vertical 1080×1920 MP4. 25 languages. YouTube Shorts, Pinterest.",
+    "> QuotVid: AI quote video generator. Vertical 1080×1920 MP4. 22 languages. YouTube Shorts, Pinterest.",
     "",
     "## App",
     `- Choose a plan: ${SITE_URL}/pricing`,
@@ -27,6 +27,7 @@ export async function GET() {
     `- Blog index: ${SITE_URL}/blog`,
     "",
     "## Solutions",
+    `- ${SITE_URL}/solutions/quote-videos-for-writers-and-authors`,
     `- ${SITE_URL}/solutions/quote-to-video`,
     `- ${SITE_URL}/solutions/text-to-video-quotes`,
     `- ${SITE_URL}/solutions/motivational-quote-video-maker`,

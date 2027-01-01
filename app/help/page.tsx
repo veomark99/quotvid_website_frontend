@@ -6,7 +6,7 @@ import { helpCategories } from "@/lib/help-center-content";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Help Center — QuotVid Support",
+  title: { absolute: "Help Center — QuotVid Support" },
   description:
     "Step-by-step help for QuotVid: getting started, billing, video generation, social posting, branding, and troubleshooting.",
   alternates: { canonical: `${SITE_URL}/help` },

@@ -6,7 +6,7 @@ import { getAllPosts } from "@/lib/blog";
 import { OG_IMAGE_PATH, SITE_URL, absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Blog — QuotVid Tips, Guides & Creator Resources",
+  title: { absolute: "Blog — QuotVid Tips, Guides & Creator Resources" },
   description:
     "Learn how to grow on YouTube Shorts and Pinterest with daily quote videos. Creator guides, video tips, and content strategy from the QuotVid team.",
   alternates: { canonical: `${SITE_URL}/blog` },

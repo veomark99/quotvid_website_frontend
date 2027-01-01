@@ -6,7 +6,7 @@ import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { OG_IMAGE_PATH, SITE_URL, absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About QuotVid — Built by a Solo Developer in 20 Days",
+  title: { absolute: "About QuotVid — Built by a Solo Developer in 20 Days" },
   description:
     "QuotVid was built by a mechanical engineer turned developer who got tired of spending hours creating daily social content. Learn the story, the mission, and why multilingual creators are at the center of everything we build.",
   alternates: { canonical: `${SITE_URL}/about` },
@@ -42,7 +42,7 @@ const values = [
   },
   {
     title: "Honest pricing",
-    desc: "5-day YouTube or Pinterest trial — no card required. After that, one $10 lifetime payment. No subscriptions, no surprise charges.",
+    desc: "Free for 5 days, no card required. After that, one $10 payment. No subscriptions, no surprise charges.",
   },
 ];
 
@@ -230,7 +230,7 @@ export default function AboutPage() {
           <div className="container mx-auto max-w-2xl px-3 sm:px-4 text-center md:px-8">
             <h2 className="mb-4 text-xl sm:text-2xl font-bold">Try It for Free</h2>
             <p className="mb-8 text-sm sm:text-base text-muted-foreground">
-              Start a 5-day YouTube or Pinterest trial for free. No credit card. No setup complexity. See the output
+              Start free for 5 days. No credit card. No setup complexity. See the output
               before you decide anything.
             </p>
             <a

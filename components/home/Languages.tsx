@@ -1,5 +1,6 @@
-const row1 = ["🇬🇧 English", "🇵🇰 Urdu", "🇸🇦 Arabic", "🇪🇸 Spanish", "🇮🇳 Hindi", "🇮🇷 Persian"];
-const row2 = ["🇧🇷 Portuguese", "🇫🇷 French", "🇩🇪 German", "🇷🇺 Russian", "🇨🇳 Chinese", "🇯🇵 Japanese"];
+const row1 = ["English", "Spanish", "Portuguese", "French", "German", "Italian", "Dutch", "Polish"];
+const row2 = ["Arabic", "Urdu", "Persian", "Hindi", "Bengali", "Tamil", "Turkish"];
+const row3 = ["Russian", "Chinese", "Japanese", "Korean", "Vietnamese", "Thai", "Indonesian"];
 
 export default function Languages() {
   return (
@@ -10,9 +11,9 @@ export default function Languages() {
           <span className="text-gradient-gold">So Does QuotVid.</span>
         </h2>
         <p className="mx-auto mb-8 sm:mb-12 max-w-2xl text-sm sm:text-base text-light-body">
-          12 languages including full RTL support for Arabic, Urdu, and Persian. Fonts automatically selected per language. No manual formatting needed.
+          QuotVid writes and sets quotes in 22 languages, and picks a font that suits each one.
         </p>
-        {[row1, row2].map((row, i) => (
+        {[row1, row2, row3].map((row, i) => (
           <div key={i} className="mb-3 sm:mb-4 flex flex-wrap justify-center gap-2 sm:gap-3">
             {row.map((lang) => (
               <span key={lang} className="rounded-lg border border-[#1F2937] bg-[rgba(255,255,255,0.03)] px-2.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-sm font-medium text-[#E5E7EB]">
@@ -22,7 +23,7 @@ export default function Languages() {
           </div>
         ))}
         <div className="mx-auto mt-6 sm:mt-8 max-w-md rounded-[12px] border border-[rgba(226,161,40,0.25)] bg-[rgba(226,161,40,0.06)] px-4 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm text-[#9CA3AF]">
-          ✦ Arabic, Urdu & Persian text flows naturally right-to-left — no manual formatting required. Verified and tested.
+          ✦ Arabic, Urdu & Persian text flows naturally right-to-left.
         </div>
       </div>
     </section>

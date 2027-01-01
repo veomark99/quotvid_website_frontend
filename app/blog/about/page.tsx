@@ -6,7 +6,7 @@ import { BLOG_AUTHORS } from "@/lib/blog-authors";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About the QuotVid Blog — Editorial Standards & Creator Guides",
+  title: { absolute: "About the QuotVid Blog — Editorial Standards & Creator Guides" },
   description:
     "Learn who writes QuotVid's YouTube Shorts and Pinterest guides, our editorial standards, and how we test quote video workflows before publishing.",
   alternates: { canonical: `${SITE_URL}/blog/about` },

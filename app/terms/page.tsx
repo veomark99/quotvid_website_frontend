@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Social Media Auto-Posting, Acceptable Use & Billing | QuotVid",
+  title: { absolute: "Terms of Service | QuotVid" },
   description:
     "QuotVid's Terms of Service covering social media platform integrations (YouTube, Pinterest), acceptable use of auto-posting, subscription terms, and content responsibilities.",
   alternates: { canonical: `${SITE_URL}/terms` },

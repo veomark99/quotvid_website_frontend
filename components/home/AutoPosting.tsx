@@ -42,7 +42,7 @@ export default function AutoPosting() {
           </div>
 
           <p className="text-center text-xs sm:text-sm text-muted-foreground italic mb-6">
-            Available on all paid plans. ✓ YouTube integration verified by Google&apos;s Third Party Data Safety Team.
+            Free for 5 days on one platform. Both are included in Lifetime. YouTube integration verified by Google&apos;s Third Party Data Safety Team.
           </p>
           <div className="text-center">
             <Link

@@ -9,11 +9,11 @@ export default function ProductPreview() {
       <div className="container mx-auto px-3 sm:px-4 md:px-8">
         <div className="mx-auto max-w-2xl text-center mb-8 sm:mb-12">
           <h2 className="mb-4 text-2xl sm:text-3xl font-bold tracking-tight md:text-4xl">
-            Real Videos. Real Creators.{" "}
-            <span className="text-gradient-gold">Real Results.</span>
+            See What QuotVid Makes.{" "}
+            <span className="text-gradient-gold">Real Exports.</span>
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground">
-            Every video is 1080×1920 — the standard format for Pinterest and YouTube Shorts. Ready to post the moment it renders.
+            These are videos made with QuotVid, shown as they come out: 1080×1920, ready for YouTube Shorts and Pinterest.
           </p>
         </div>
 
@@ -38,16 +38,16 @@ export default function ProductPreview() {
                 Built for Daily Creators
               </p>
               <h3 className="mb-4 text-xl sm:text-2xl md:text-3xl font-extrabold text-white leading-tight">
-                Post Every Day Without Burning Out.
+                Keep Posting on Your Busy Days Too.
               </h3>
               <p className="mb-6 text-xs sm:text-sm text-white/80 leading-relaxed">
-                QuotVid runs in the background while you live your life. Every morning, a fresh professional video is waiting in your dashboard — already generated, already rendered, already posted to your platforms automatically.
+                A new video is made each day in your chosen style and posted at the time you set. You can see every video in your dashboard.
               </p>
               <a
                 href="/pricing"
                 className="inline-block rounded-[10px] bg-gradient-gold px-5 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-white transition-all duration-200 hover:brightness-90 hover:scale-[1.02] shadow-[var(--shadow-brand)]"
               >
-                Start Free Trial — No Card →
+                Start Free →
               </a>
             </div>
           </div>

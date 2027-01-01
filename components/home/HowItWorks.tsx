@@ -4,14 +4,14 @@ const steps = [
   {
     num: "01",
     title: "Pick Your Niche",
-    desc: "Choose from 20 content categories: stoic, business, psychology, finance, hustle, relationships, poetry, and more. Pick your language — 12 supported including Arabic and Urdu. Takes 60 seconds.",
+    desc: "Choose from 20 content categories: stoic, business, psychology, finance, hustle, relationships, poetry, and more. Pick your language — 22 supported, including Arabic and Urdu.",
     img: "/screenshots/stills/still-02.png",
     imgAlt: "Quote video still with building on-screen text — niche and language locked in",
   },
   {
     num: "02",
     title: "Set Your Style",
-    desc: "Choose a video template, font, background, accent colors, and watermark. Upload your logo. Your brand. Your look. Saved permanently to your profile.",
+    desc: "Choose a video template, font, background, and accent colors. On the Lifetime plan you can add your own logo and name.",
     img: "/screenshots/stills/still-09.png",
     imgAlt: "Night-street quote video still showing a consistent branded style",
   },
@@ -36,8 +36,8 @@ export default function HowItWorks() {
     <section id="how-it-works" className="bg-section-light py-14 sm:py-20 md:py-28">
       <div className="container mx-auto px-3 sm:px-4 md:px-8">
         <h2 className="mb-10 sm:mb-16 text-center text-2xl sm:text-3xl font-bold tracking-tight text-light-heading md:text-4xl">
-          From Zero to Auto-Posting{" "}
-          <span className="text-gradient-gold">in 4 Minutes.</span>
+          From Sign-Up to Daily Videos{" "}
+          <span className="text-gradient-gold">in 4 Steps.</span>
         </h2>
         <div className="grid gap-6 sm:gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s) => (
@@ -65,7 +65,7 @@ export default function HowItWorks() {
             href="/pricing"
             className="inline-block rounded-[10px] bg-gradient-gold px-6 sm:px-8 py-3 sm:py-3.5 text-sm font-bold text-white transition-all duration-200 hover:brightness-90 hover:scale-[1.02] shadow-[var(--shadow-brand)]"
           >
-            Generate My First Video →
+            Make My First Video Free →
           </a>
         </div>
       </div>

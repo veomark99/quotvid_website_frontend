@@ -5,29 +5,24 @@
 
 export type MarketingVideoSlide = {
   dayLabel: string;
-  statLabel: string;
   videoSrc: string;
 };
 
 export const marketingVideoSlides: readonly MarketingVideoSlide[] = [
   {
-    dayLabel: "Day 1 · Dedication",
-    statLabel: "♥ 142 saves",
+    dayLabel: "Dedication",
     videoSrc: "https://media.quotvid.com/videos/49/426.mp4",
   },
   {
-    dayLabel: "Day 2 · Build in silence",
-    statLabel: "♥ 98 saves",
+    dayLabel: "Build in silence",
     videoSrc: "https://media.quotvid.com/videos/49/768.mp4",
   },
   {
-    dayLabel: "Day 3 · Freedom",
-    statLabel: "♥ 211 saves",
+    dayLabel: "Freedom",
     videoSrc: "https://media.quotvid.com/videos/49/777.mp4",
   },
   {
-    dayLabel: "Day 4 · Modern mindset",
-    statLabel: "♥ 76 saves",
+    dayLabel: "Modern mindset",
     videoSrc: "https://media.quotvid.com/videos/49/827.mp4",
   },
 ] as const;
