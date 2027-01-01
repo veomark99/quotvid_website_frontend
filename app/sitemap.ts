@@ -5,7 +5,8 @@ import { getAllSeoLandingSlugs, solutionPath } from "@/lib/seo-landing-pages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_URL;
-  const now = new Date().toISOString();
+  // Change this only when the static pages really change. Google ignores dates that are always "today".
+  const now = new Date("2027-01-01").toISOString();
 
   const posts = getAllPosts();
 
@@ -36,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogPages: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${base}/blog/${post.slug}`,
-    lastModified: new Date(post.publishedAt).toISOString(),
+    lastModified: new Date(post.lastUpdated ?? post.publishedAt).toISOString(),
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));

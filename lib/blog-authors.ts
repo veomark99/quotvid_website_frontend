@@ -5,28 +5,14 @@ export type BlogAuthor = {
   bio: string;
 };
 
-export const BLOG_AUTHORS: Record<string, BlogAuthor> = {
-  "quotvid-editorial": {
-    slug: "quotvid-editorial",
-    name: "QuotVid Editorial",
-    role: "Creator guides & platform strategy",
-    bio: "The QuotVid editorial team publishes practical guides for YouTube Shorts and Pinterest creators. We test workflows inside QuotVid and document what actually works for daily quote video publishing.",
-  },
-  "marcus-reed": {
-    slug: "marcus-reed",
-    name: "Marcus Reed",
-    role: "YouTube Shorts strategist",
-    bio: "Marcus focuses on Shorts retention, hooks, and posting cadence for faceless quote channels. He has helped creators move from manual editing to automated daily publishing.",
-  },
-  "elena-vargas": {
-    slug: "elena-vargas",
-    name: "Elena Vargas",
-    role: "Pinterest video specialist",
-    bio: "Elena writes about Pinterest Idea Pins, board strategy, and vertical video SEO for quote and motivation niches.",
-  },
+/** Only name people here who really wrote the post. */
+const QUOTVID: BlogAuthor = {
+  slug: "quotvid-editorial",
+  name: "QuotVid",
+  role: "From the maker of QuotVid",
+  bio: "Practical guides on making and posting quote videos for YouTube Shorts and Pinterest, published by QuotVid, a small independent product.",
 };
 
-export function getBlogAuthor(slug: string | undefined): BlogAuthor {
-  if (slug && BLOG_AUTHORS[slug]) return BLOG_AUTHORS[slug];
-  return BLOG_AUTHORS["quotvid-editorial"];
+export function getBlogAuthor(): BlogAuthor {
+  return QUOTVID;
 }

@@ -183,12 +183,14 @@ export function ArticleJsonLd({
   title,
   description,
   publishedAt,
+  modifiedAt,
   slug,
   lang = "en",
 }: {
   title: string;
   description: string;
   publishedAt: string;
+  modifiedAt?: string;
   slug: string;
   lang?: string;
 }) {
@@ -203,7 +205,7 @@ export function ArticleJsonLd({
           headline: title,
           description,
           datePublished: publishedAt,
-          dateModified: publishedAt,
+          dateModified: modifiedAt ?? publishedAt,
           inLanguage,
           author: {
             "@type": "Organization",

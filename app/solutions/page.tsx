@@ -37,7 +37,7 @@ export default function SolutionsIndexPage() {
               Solutions for <span className="text-gradient-gold">quote video</span> workflows
             </h1>
             <p className="text-sm sm:text-lg text-muted-foreground leading-relaxed">
-              Keyword-focused guides to how QuotVid fits search intents like quote-to-video automation, text-to-video quotes, and motivational channels—each page is written for humans first and structured for search clarity.
+              Short guides to what you can make with QuotVid: videos from your own writing, from a single quote, or for a daily motivation channel.
             </p>
           </div>
         </section>

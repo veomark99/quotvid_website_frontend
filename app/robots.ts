@@ -1,5 +1,4 @@
 import { MetadataRoute } from "next";
-import { getUnpublishedPostSlugs } from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
 
 /** AI crawlers we explicitly allow to index and cite QuotVid (in addition to *). */
@@ -24,10 +23,11 @@ const AI_USER_AGENTS = [
 ] as const;
 
 export default function robots(): MetadataRoute.Robots {
-  const archivedBlogPaths = getUnpublishedPostSlugs().map((slug) => `/blog/${slug}`);
+  // Archived posts are left out of search by their own noindex tag. Do not block them here:
+  // a blocked page cannot be read, so Google never sees the noindex.
   const publicAllow = {
     allow: "/" as const,
-    disallow: ["/api/", ...archivedBlogPaths] as string[],
+    disallow: ["/api/"] as string[],
   };
   return {
     rules: [

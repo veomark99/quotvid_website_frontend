@@ -71,11 +71,11 @@ export function getAllPostsIncludingUnpublished(): BlogPost[] {
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 }
 
-/** Slugs hidden from search/AdSense review — leftover Instagram/TikTok posts. */
-export function getUnpublishedPostSlugs(): string[] {
-  return getAllPostsIncludingUnpublished()
-    .filter((p) => !p.published)
-    .map((p) => p.slug);
+/** Posts to suggest under an article: same language first by shared tags, then the newest. */
+export function getRelatedPosts(post: BlogPost, count = 3): BlogPost[] {
+  const score = (p: BlogPost) => p.tags.filter((t) => post.tags.includes(t)).length;
+  const others = getAllPosts().filter((p) => p.slug !== post.slug && p.lang === post.lang);
+  return others.sort((a, b) => score(b) - score(a)).slice(0, count);
 }
 
 export function getPostBySlug(slug: string): BlogPost | null {

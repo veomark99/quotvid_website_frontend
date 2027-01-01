@@ -2,18 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { BLOG_AUTHORS } from "@/lib/blog-authors";
+import { getBlogAuthor } from "@/lib/blog-authors";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "About the QuotVid Blog — Editorial Standards & Creator Guides" },
+  title: { absolute: "About the QuotVid Blog" },
   description:
-    "Learn who writes QuotVid's YouTube Shorts and Pinterest guides, our editorial standards, and how we test quote video workflows before publishing.",
+    "Who publishes the QuotVid guides on YouTube Shorts and Pinterest, what they cover, and how to report a mistake.",
   alternates: { canonical: `${SITE_URL}/blog/about` },
 };
 
 export default function BlogAboutPage() {
-  const authors = Object.values(BLOG_AUTHORS);
+  const authors = [getBlogAuthor()];
 
   return (
     <>
@@ -24,7 +24,7 @@ export default function BlogAboutPage() {
             <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-[#e2a128]">QuotVid Blog</p>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight md:text-4xl">About Our Creator Guides</h1>
             <p className="mt-4 text-sm sm:text-base text-muted-foreground">
-              Independent, practical resources for publishing quote videos on YouTube Shorts and Pinterest — written for creators, not algorithms alone.
+              Practical guides on publishing quote videos on YouTube Shorts and Pinterest, from the maker of QuotVid.
             </p>
           </div>
         </section>
@@ -41,11 +41,10 @@ export default function BlogAboutPage() {
             <div>
               <h2 className="mb-3 text-lg font-bold text-light-heading">Editorial standards</h2>
               <ul className="list-disc space-y-2 pl-5 text-sm text-light-body">
-                <li>Original outlines and examples — not scraped or spun from other sites</li>
-                <li>Workflows tested inside QuotVid before we recommend them</li>
-                <li>Platform claims aligned with official YouTube and Pinterest documentation where relevant</li>
-                <li>Updates noted with <em>last updated</em> dates when guides change materially</li>
-                <li>Clear distinction between educational content and product features</li>
+                <li>QuotVid is our own product, and we say so when a guide mentions it</li>
+                <li>Some guides and translations are drafted with AI help, so check prices and limits of other tools on their own sites</li>
+                <li>Guides show a <em>last updated</em> date when they change</li>
+                <li>Found a mistake? Write to hello@quotvid.com and we will correct it</li>
               </ul>
             </div>
 

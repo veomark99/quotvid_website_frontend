@@ -12,7 +12,7 @@ export default function Footer() {
               <Image src="/quotvid_white_logo.svg" alt="QuotVid" width={150} height={45} className="h-8 sm:h-10 w-auto" />
             </Link>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-2 mb-3">
-              AI-powered quote videos for content creators worldwide.
+              A new quote video every day, made and posted to YouTube Shorts or Pinterest.
             </p>
             <a href="mailto:hello@quotvid.com" className="block text-xs sm:text-sm text-muted-foreground hover:text-[#e2a128] transition-colors mb-2">
               hello@quotvid.com
@@ -49,6 +49,8 @@ export default function Footer() {
             <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm">
               <li><Link href="/features" className="text-muted-foreground hover:text-[#e2a128] transition-colors">Features</Link></li>
               <li><Link href="/solutions" className="text-muted-foreground hover:text-[#e2a128] transition-colors">Solutions</Link></li>
+              <li><Link href="/solutions/quote-videos-for-writers-and-authors" className="text-muted-foreground hover:text-[#e2a128] transition-colors">For writers and authors</Link></li>
+              <li><Link href="/solutions/quote-to-video" className="text-muted-foreground hover:text-[#e2a128] transition-colors">Quote to video</Link></li>
               <li><Link href="/pricing" className="text-muted-foreground hover:text-[#e2a128] transition-colors">Pricing</Link></li>
               <li><Link href="/blog" className="text-muted-foreground hover:text-[#e2a128] transition-colors">Blog</Link></li>
               <li><Link href="/about" className="text-muted-foreground hover:text-[#e2a128] transition-colors">About</Link></li>

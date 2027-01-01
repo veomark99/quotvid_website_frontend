@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import BlogLanguageSwitcher from "@/components/BlogLanguageSwitcher";
-import { getAllPostsIncludingUnpublished, getPostBySlug } from "@/lib/blog";
+import { getAllPostsIncludingUnpublished, getPostBySlug, getRelatedPosts } from "@/lib/blog";
 import { getBlogAuthor } from "@/lib/blog-authors";
 import { getBlogHreflangAlternates } from "@/lib/blog-i18n";
 import { buildMetadata } from "@/lib/metadata";
@@ -13,6 +13,13 @@ import { SITE_URL } from "@/lib/site";
 import { getBlogBottomSlot, getBlogInArticleSlot } from "@/lib/adsense";
 import BlogAd from "@/components/ads/BlogAd";
 import { MDXRemote } from "next-mdx-remote/rsc";
+
+const RELATED_HEADING: Record<string, string> = {
+  en: "Related guides",
+  de: "Weitere Anleitungen",
+  es: "Guías relacionadas",
+  fr: "Guides associés",
+};
 
 export async function generateStaticParams() {
   // Include unpublished posts so legacy Instagram/TikTok URLs do not 404.
@@ -60,10 +67,11 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
   const post = getPostBySlug(params.slug);
   if (!post) notFound();
 
+  const related = getRelatedPosts(post);
   const showAds = post.published;
   const inArticleSlot = showAds ? getBlogInArticleSlot() : null;
   const bottomSlot = showAds ? getBlogBottomSlot() : null;
-  const author = getBlogAuthor(post.authorSlug);
+  const author = getBlogAuthor();
   const updatedLabel = post.lastUpdated
     ? new Date(post.lastUpdated).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
     : null;
@@ -71,7 +79,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
   return (
     <>
       {post.published && (
-        <ArticleJsonLd title={post.title} description={post.description} publishedAt={post.publishedAt} slug={post.slug} lang={post.lang} />
+        <ArticleJsonLd title={post.title} description={post.description} publishedAt={post.publishedAt} modifiedAt={post.lastUpdated} slug={post.slug} lang={post.lang} />
       )}
       <BreadcrumbJsonLd
         items={[
@@ -129,6 +137,26 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             </article>
 
             {bottomSlot && <BlogAd slot={bottomSlot} />}
+
+            {post.published && related.length > 0 && (
+              <nav aria-label="Related guides" className="mt-12">
+                <h2 className="mb-4 text-lg font-bold text-light-heading">{RELATED_HEADING[post.lang] ?? RELATED_HEADING.en}</h2>
+                <ul className="space-y-3 text-sm">
+                  {related.map((p) => (
+                    <li key={p.slug}>
+                      <Link href={`/blog/${p.slug}`} className="text-[#e2a128] hover:underline">{p.title}</Link>
+                    </li>
+                  ))}
+                  {post.lang === "en" && (
+                    <li>
+                      <Link href="/solutions/quote-videos-for-writers-and-authors" className="text-[#e2a128] hover:underline">
+                        Quote videos for authors, bloggers and ministries
+                      </Link>
+                    </li>
+                  )}
+                </ul>
+              </nav>
+            )}
 
             {post.published && <BlogLanguageSwitcher slug={post.slug} />}
 
